@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 2: Informações Pessoais - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+        
+        /* Dica de Pronúncia */
+        .pronunciation-tip { 
+            background-color: #fffbe6; 
+            border: 1px solid #fde68a; 
+            border-left: 5px solid #f59e0b; 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 1.5rem;
+            border-radius: 12px; 
+        }
+        .pronunciation-tip h4 { color: #b45309; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; margin-top: 0;}
+        .ipa-sound { font-weight: bold; color: #b45309; }
+
+        /* Tabelas Clássicas Otimizadas (Para Gramática) */
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 400px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #d1d5db; padding: 12px; text-align: left; vertical-align: middle; }
+        .grammar-table th { background-color: #dbeafe; color: #1e3a8a; font-weight: 600; }
+        .grammar-table tr:nth-child(even) { background-color: #f3f4f6; }
+
+        /* Botão de Áudio Inline (Para as Tabelas de Gramática) */
+        .inline-audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-left: 6px;
+            color: var(--france-blue);
+            transition: transform 0.2s;
+            padding: 0;
+            vertical-align: middle;
+        }
+        .inline-audio-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Para Frases e Vocabulário)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-right: 10px;
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 4px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Texto e Quiz */
+        .text-container { background-color: #fff; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; line-height: 1.6; margin-bottom: 1.5rem;}
+        .quiz-container { background-color: #f0f5ff; border: 1px solid #93c5fd; padding: 1.5rem; margin-top: 1.5rem; border-radius: 12px; }
+        .quiz-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .quiz-container li { margin-bottom: 1rem; font-weight: 600;}
+        .quiz-container ul { list-style-type: upper-alpha; padding-left: 1.5rem; margin-top: 0.5rem; font-weight: 400;}
+        
+        /* Secção 6: Exercícios */
+        .exercises-container { background-color: #fafafa; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; }
+        .exercises-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .exercises-container li { margin-bottom: 0.8rem; }
+        .fill-in-blank { display: inline-block; width: 100px; border-bottom: 1px solid #999; margin: 0 5px; text-align: center; }
+
+        /* Acordeão (Gabarito) */
+        details { cursor: pointer; margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+        summary { font-weight: 600; color: var(--france-blue); padding-left: 5px; outline: none; }
+        .answer { background-color: #e0f2fe; padding: 1rem; border-radius: 5px; margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;}
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 2</h2>
+            <h1 class="title-font">Informações Pessoais</h1>
+            <p><strong>Tema Central:</strong> Fornecer dados como nome, idade, nacionalidade e morada. <br>
+            <strong>Foco Gramatical:</strong> Verbo <em>avoir</em>, os números de 0 a 100, adjetivos de nacionalidade.</p>
+        </header>
+
+        <!-- Secção 2: Aula Gramatical -->
+        <section>
+            <h3 class="section-header"><span>📖</span>Aula Gramatical</h3>
+            
+            <div class="grammar-box">
+                <h4>Subtópico 1: O Verbo "Avoir" (Ter)</h4>
+                <p>O verbo <strong>avoir</strong> é, juntamente com <em>être</em>, um dos verbos mais importantes do francês. É irregular e usa-se para expressar posse e, crucialmente, para dizer a idade.</p>
+                <p class="mt-2 p-3 bg-red-50 border-l-4 border-red-500 rounded text-sm text-gray-700"><strong>Atenção:</strong> Em francês, "temos" anos, não "somos" velhos. Diz-se "J'ai 30 ans", e nunca "Je suis 30 ans".</p>
+                
+                <div class="table-wrapper">
+                    <table class="grammar-table">
+                        <thead><tr><th>Pronome</th><th>Verbo AVOIR (Presente)</th><th>Exemplo (Idade)</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>J'ai</strong> <button class="inline-audio-btn" onclick="playAudio(`J'ai`)">🔊</button></td>
+                                <td>Eu tenho</td>
+                                <td><strong>J'ai</strong> vingt ans. <button class="inline-audio-btn" onclick="playAudio(`J'ai vingt ans.`)">🔊</button><br><span class="text-xs text-gray-500">(Tenho vinte anos.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tu as</strong> <button class="inline-audio-btn" onclick="playAudio(`Tu as`)">🔊</button></td>
+                                <td>Tu tens</td>
+                                <td><strong>Tu as</strong> quel âge ? <button class="inline-audio-btn" onclick="playAudio(`Tu as quel âge ?`)">🔊</button><br><span class="text-xs text-gray-500">(Que idade tens?)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Il/Elle/On a</strong> <button class="inline-audio-btn" onclick="playAudio(`Il a`)">🔊</button></td>
+                                <td>Ele/Ela/A gente tem</td>
+                                <td><strong>Il a</strong> un frère. <button class="inline-audio-btn" onclick="playAudio(`Il a un frère.`)">🔊</button><br><span class="text-xs text-gray-500">(Ele tem um irmão.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nous avons</strong> <button class="inline-audio-btn" onclick="playAudio(`Nous avons`)">🔊</button></td>
+                                <td>Nós temos</td>
+                                <td><strong>Nous avons</strong> une voiture. <button class="inline-audio-btn" onclick="playAudio(`Nous avons une voiture.`)">🔊</button><br><span class="text-xs text-gray-500">(Nós temos um carro.)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vous avez</strong> <button class="inline-audio-btn" onclick="playAudio(`Vous avez`)">🔊</button></td>
+                                <td>Vós tendes / O Sr. tem</td>
+                                <td><strong>Vous avez</strong> des enfants ? <button class="inline-audio-btn" onclick="playAudio(`Vous avez des enfants ?`)">🔊</button><br><span class="text-xs text-gray-500">(O Sr. tem filhos?)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ils/Elles ont</strong> <button class="inline-audio-btn" onclick="playAudio(`Ils ont`)">🔊</button></td>
+                                <td>Eles/Elas têm</td>
+                                <td><strong>Elles ont</strong> trente ans. <button class="inline-audio-btn" onclick="playAudio(`Elles ont trente ans.`)">🔊</button><br><span class="text-xs text-gray-500">(Elas têm trinta anos.)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pronunciation-tip">
+                <h4>💡 Dica de Pronúncia: A "Liaison" (Ligação)</h4>
+                <p>A <em>liaison</em> é a ligação fonética entre a consoante final de uma palavra (normalmente muda) e a vogal inicial da palavra seguinte. É muito importante para a fluidez do francês.</p>
+                <p class="mt-2">Com o verbo <strong>avoir</strong>, a liaison é obrigatória. Por exemplo, em "nous av<strong>ons</strong>", o 's' final liga-se ao 'a' de "avons", produzindo um som de <span class="ipa-sound">/z/</span>. O mesmo acontece em "vou<strong>s</strong> av<strong>ez</strong>" e "il<strong>s</strong> <strong>ont</strong>". Pratique: "Nou<strong>s</strong>_avons vingt an<strong>s</strong>." (soando como "nu-za-von van-tan").</p>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 2: Os Números de 0 a 100</h4>
+                <p>Aprender os números é essencial. A lógica é simples até ao 69, mas depois existem algumas particularidades interessantes no francês de França.</p> 
+                <div class="table-wrapper">
+                    <table class="grammar-table">
+                        <thead><tr><th>Número</th><th>Francês</th><th>Número</th><th>Francês</th><th>Número</th><th>Francês</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td>0</td><td>zéro <button class="inline-audio-btn" onclick="playAudio(`zéro`)">🔊</button></td>
+                                <td>10</td><td>dix <button class="inline-audio-btn" onclick="playAudio(`dix`)">🔊</button></td>
+                                <td>20</td><td>vingt <button class="inline-audio-btn" onclick="playAudio(`vingt`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>1</td><td>un <button class="inline-audio-btn" onclick="playAudio(`un`)">🔊</button></td>
+                                <td>11</td><td>onze <button class="inline-audio-btn" onclick="playAudio(`onze`)">🔊</button></td>
+                                <td>21</td><td>vingt et un <button class="inline-audio-btn" onclick="playAudio(`vingt et un`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td><td>deux <button class="inline-audio-btn" onclick="playAudio(`deux`)">🔊</button></td>
+                                <td>12</td><td>douze <button class="inline-audio-btn" onclick="playAudio(`douze`)">🔊</button></td>
+                                <td>30</td><td>trente <button class="inline-audio-btn" onclick="playAudio(`trente`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>3</td><td>trois <button class="inline-audio-btn" onclick="playAudio(`trois`)">🔊</button></td>
+                                <td>13</td><td>treize <button class="inline-audio-btn" onclick="playAudio(`treize`)">🔊</button></td>
+                                <td>40</td><td>quarante <button class="inline-audio-btn" onclick="playAudio(`quarante`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>4</td><td>quatre <button class="inline-audio-btn" onclick="playAudio(`quatre`)">🔊</button></td>
+                                <td>14</td><td>quatorze <button class="inline-audio-btn" onclick="playAudio(`quatorze`)">🔊</button></td>
+                                <td>50</td><td>cinquante <button class="inline-audio-btn" onclick="playAudio(`cinquante`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>5</td><td>cinq <button class="inline-audio-btn" onclick="playAudio(`cinq`)">🔊</button></td>
+                                <td>15</td><td>quinze <button class="inline-audio-btn" onclick="playAudio(`quinze`)">🔊</button></td>
+                                <td>60</td><td>soixante <button class="inline-audio-btn" onclick="playAudio(`soixante`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>6</td><td>six <button class="inline-audio-btn" onclick="playAudio(`six`)">🔊</button></td>
+                                <td>16</td><td>seize <button class="inline-audio-btn" onclick="playAudio(`seize`)">🔊</button></td>
+                                <td>70</td><td>soixante-dix <button class="inline-audio-btn" onclick="playAudio(`soixante-dix`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>7</td><td>sept <button class="inline-audio-btn" onclick="playAudio(`sept`)">🔊</button></td>
+                                <td>17</td><td>dix-sept <button class="inline-audio-btn" onclick="playAudio(`dix-sept`)">🔊</button></td>
+                                <td>80</td><td>quatre-vingts <button class="inline-audio-btn" onclick="playAudio(`quatre-vingts`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>8</td><td>huit <button class="inline-audio-btn" onclick="playAudio(`huit`)">🔊</button></td>
+                                <td>18</td><td>dix-huit <button class="inline-audio-btn" onclick="playAudio(`dix-huit`)">🔊</button></td>
+                                <td>90</td><td>quatre-vingt-dix <button class="inline-audio-btn" onclick="playAudio(`quatre-vingt-dix`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>9</td><td>neuf <button class="inline-audio-btn" onclick="playAudio(`neuf`)">🔊</button></td>
+                                <td>19</td><td>dix-neuf <button class="inline-audio-btn" onclick="playAudio(`dix-neuf`)">🔊</button></td>
+                                <td>100</td><td>cent <button class="inline-audio-btn" onclick="playAudio(`cent`)">🔊</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-2 text-sm text-gray-600"><strong>Nota:</strong> Para 71, diz-se <em>soixante et onze</em> (60+11). Para 91, <em>quatre-vingt-onze</em> (4x20+11). Na Bélgica e na Suíça, usam "septante" (70) e "nonante" (90), que é mais simples!</p>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 3: Adjetivos de Nacionalidade</h4>
+                <p>Os adjetivos de nacionalidade concordam em género (masculino/feminino) com o substantivo. Regra geral, para formar o feminino, adiciona-se um "-e" ao masculino.</p> 
+                <div class="table-wrapper">
+                    <table class="grammar-table">
+                        <thead><tr><th>Masculino</th><th>Feminino</th><th>Exemplo</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td>portuga<strong>is</strong> <button class="inline-audio-btn" onclick="playAudio(`portugais`)">🔊</button></td>
+                                <td>portuga<strong>ise</strong> <button class="inline-audio-btn" onclick="playAudio(`portugaise`)">🔊</button></td>
+                                <td>Il est portugais. / Elle est portugaise. <button class="inline-audio-btn" onclick="playAudio(`Il est portugais. Elle est portugaise.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>frança<strong>is</strong> <button class="inline-audio-btn" onclick="playAudio(`français`)">🔊</button></td>
+                                <td>frança<strong>ise</strong> <button class="inline-audio-btn" onclick="playAudio(`française`)">🔊</button></td>
+                                <td>Paul est français. / Marie est française. <button class="inline-audio-btn" onclick="playAudio(`Paul est français. Marie est française.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>angla<strong>is</strong> <button class="inline-audio-btn" onclick="playAudio(`anglais`)">🔊</button></td>
+                                <td>angla<strong>ise</strong> <button class="inline-audio-btn" onclick="playAudio(`anglaise`)">🔊</button></td>
+                                <td>Un thé anglais. / La langue anglaise. <button class="inline-audio-btn" onclick="playAudio(`Un thé anglais. La langue anglaise.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>alleman<strong>d</strong> <button class="inline-audio-btn" onclick="playAudio(`allemand`)">🔊</button></td>
+                                <td>alleman<strong>de</strong> <button class="inline-audio-btn" onclick="playAudio(`allemande`)">🔊</button></td>
+                                <td>Un ami allemand. / Une amie allemande. <button class="inline-audio-btn" onclick="playAudio(`Un ami allemand. Une amie allemande.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>espagnol <button class="inline-audio-btn" onclick="playAudio(`espagnol`)">🔊</button></td>
+                                <td>espagnol<strong>e</strong> <button class="inline-audio-btn" onclick="playAudio(`espagnole`)">🔊</button></td>
+                                <td>Le vin espagnol. / La musique espagnole. <button class="inline-audio-btn" onclick="playAudio(`Le vin espagnol. La musique espagnole.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>itali<strong>en</strong> <button class="inline-audio-btn" onclick="playAudio(`italien`)">🔊</button></td>
+                                <td>itali<strong>enne</strong> <button class="inline-audio-btn" onclick="playAudio(`italienne`)">🔊</button></td>
+                                <td>Un acteur italien. / Une actrice italienne. <button class="inline-audio-btn" onclick="playAudio(`Un acteur italien. Une actrice italienne.`)">🔊</button></td>
+                            </tr>
+                            <tr>
+                                <td>belg<strong>e</strong> <button class="inline-audio-btn" onclick="playAudio(`belge`)">🔊</button></td>
+                                <td>belg<strong>e</strong> <button class="inline-audio-btn" onclick="playAudio(`belge`)">🔊</button></td>
+                                <td>Un chocolat belge. <button class="inline-audio-btn" onclick="playAudio(`Un chocolat belge.`)">🔊</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 3: Frases do Tema (Convertidas em Mobile Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>50 Frases do Tema</h3>
+            <p class="mb-4 text-gray-600">Ouça atentamente a pronúncia de cada frase e tente repetir em voz alta. Clique no botão de áudio 🔊 para escutar a voz nativa.</p>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Perguntas e Respostas sobre Idade</h4>
+            <div class="vocab-grid">
+                <!-- 1 a 15 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Quel âge avez-vous ? <span class="vocab-ipa-word">/kɛl ɑʒ a.ve vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Quel âge avez-vous ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Que idade tem? (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: quél áj a-vê vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu as quel âge ? <span class="vocab-ipa-word">/ty a kɛl ɑʒ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu as quel âge ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Que idade tens? (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: tu á quél áj</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai trente-cinq ans. <span class="vocab-ipa-word">/ʒe tʁɑ̃t sɛ̃k ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai trente-cinq ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho trinta e cinco anos.</div>
+                        <div class="vocab-tip">Pronúncia: jê trant-sank an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il a vingt et un ans. <span class="vocab-ipa-word">/il a vɛ̃.t‿e ɛ̃n‿ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il a vingt et un ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele tem vinte e um anos.</div>
+                        <div class="vocab-tip">Pronúncia: il á van-te-an-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle a cinquante ans. <span class="vocab-ipa-word">/ɛl a sɛ̃.kɑ̃t‿ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle a cinquante ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela tem cinquenta anos.</div>
+                        <div class="vocab-tip">Pronúncia: él á san-kant-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous avons le même âge. <span class="vocab-ipa-word">/nu.z‿a.vɔ̃ lə mɛm ɑʒ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous avons le même âge.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Temos a mesma idade.</div>
+                        <div class="vocab-tip">Pronúncia: nu-za-von le méme áj</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ils ont quarante-deux ans. <span class="vocab-ipa-word">/il.z‿ɔ̃ ka.ʁɑ̃t dø.z‿ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ils ont quarante-deux ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eles têm quarenta e dois anos.</div>
+                        <div class="vocab-tip">Pronúncia: il-zon ca-rant-de-zan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mon frère a dix-huit ans. <span class="vocab-ipa-word">/mɔ̃ fʁɛʁ a di.z‿ɥit ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Mon frère a dix-huit ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O meu irmão tem dezoito anos.</div>
+                        <div class="vocab-tip">Pronúncia: mon frér á di-zuít-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez des enfants ? <span class="vocab-ipa-word">/vu.z‿a.ve de.z‿ɑ̃.fɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez des enfants ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tem filhos?</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê dê-zan-fan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Oui, j'ai deux enfants. <span class="vocab-ipa-word">/wi ʒe dø.z‿ɑ̃.fɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Oui, j'ai deux enfants.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Sim, tenho dois filhos.</div>
+                        <div class="vocab-tip">Pronúncia: uí, jê de-zan-fan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Non, je n'ai pas d'enfants. <span class="vocab-ipa-word">/nɔ̃ ʒə n‿e pa dɑ̃.fɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Non, je n'ai pas d'enfants.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não, não tenho filhos.</div>
+                        <div class="vocab-tip">Pronúncia: non, je nê pá dan-fan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ma sœur a vingt-trois ans. <span class="vocab-ipa-word">/ma sœʁ a vɛ̃t tʁwɑ.z‿ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ma sœur a vingt-trois ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A minha irmã tem vinte e três anos.</div>
+                        <div class="vocab-tip">Pronúncia: ma sér á van-truá-zan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il a soixante-dix ans. <span class="vocab-ipa-word">/il a swa.sɑ̃t dis ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il a soixante-dix ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele tem setenta anos.</div>
+                        <div class="vocab-tip">Pronúncia: il á suá-sant-diz-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai un chien. <span class="vocab-ipa-word">/ʒe ɛ̃ ʃjɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai un chien.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu tenho um cão.</div>
+                        <div class="vocab-tip">Pronúncia: jê an xi-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle a une question. <span class="vocab-ipa-word">/ɛl a yn kɛs.tjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle a une question.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela tem uma pergunta.</div>
+                        <div class="vocab-tip">Pronúncia: él á un kés-ti-on</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Nacionalidade e Morada</h4>
+            <div class="vocab-grid">
+                <!-- 16 a 35 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Quelle est votre nationalité ? <span class="vocab-ipa-word">/kɛl ɛ vɔ.tʁə na.sjɔ.na.li.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Quelle est votre nationalité ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Qual é a sua nacionalidade?</div>
+                        <div class="vocab-tip">Pronúncia: quél é vó-tre na-cio-na-li-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis espagnol. <span class="vocab-ipa-word">/ʒə sɥi ɛs.pa.ɲɔl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je suis espagnol.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu sou espanhol.</div>
+                        <div class="vocab-tip">Pronúncia: je suí és-pa-nhól</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Maria est italienne. <span class="vocab-ipa-word">/ma.ʁja ɛ i.ta.ljɛn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Maria est italienne.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A Maria é italiana.</div>
+                        <div class="vocab-tip">Pronúncia: ma-ri-á é i-ta-li-éne</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mes amis sont allemands. <span class="vocab-ipa-word">/me.z‿a.mi sɔ̃.t‿al.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Mes amis sont allemands.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Os meus amigos são alemães.</div>
+                        <div class="vocab-tip">Pronúncia: mê-za-mi son-tal-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Où habitez-vous ? <span class="vocab-ipa-word">/u a.bi.te vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Où habitez-vous ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Onde mora? (Formal)</div>
+                        <div class="vocab-tip">Pronúncia: ú a-bi-tê vu</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu habites où ? <span class="vocab-ipa-word">/ty a.bit u/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu habites où ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Onde moras? (Informal)</div>
+                        <div class="vocab-tip">Pronúncia: tu a-bít ú</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'habite à Porto. <span class="vocab-ipa-word">/ʒa.bit a pɔʁ.to/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'habite à Porto.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu moro no Porto.</div>
+                        <div class="vocab-tip">Pronúncia: ja-bít á por-to</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Quelle est votre adresse ? <span class="vocab-ipa-word">/kɛl ɛ vɔ.tʁə a.dʁɛs/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Quelle est votre adresse ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Qual é a sua morada?</div>
+                        <div class="vocab-tip">Pronúncia: quél é vó-tre a-drésse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'habite au 15, rue de la Liberté. <span class="vocab-ipa-word">/ʒa.bit o kɛ̃z ʁy də la li.bɛʁ.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'habite au 15, rue de la Liberté.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Moro no número 15 da Rua da Liberdade.</div>
+                        <div class="vocab-tip">Pronúncia: ja-bít ô kanz ru de la li-ber-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous habitons en France. <span class="vocab-ipa-word">/nu.z‿a.bi.tɔ̃.z‿ɑ̃ fʁɑ̃s/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous habitons en France.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós moramos em França.</div>
+                        <div class="vocab-tip">Pronúncia: nu-za-bi-ton-zan frânsse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il habite au Portugal. <span class="vocab-ipa-word">/il a.bit o pɔʁ.ty.ɡal/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il habite au Portugal.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele mora em Portugal.</div>
+                        <div class="vocab-tip">Pronúncia: il a-bít ô por-tu-gál</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu es anglais ? <span class="vocab-ipa-word">/ty ɛ ɑ̃.ɡlɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu es anglais ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tu és inglês?</div>
+                        <div class="vocab-tip">Pronúncia: tu é an-glé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Non, je suis écossais. <span class="vocab-ipa-word">/nɔ̃ ʒə sɥi e.kɔ.sɛ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Non, je suis écossais.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não, eu sou escocês.</div>
+                        <div class="vocab-tip">Pronúncia: non, je suí e-co-sé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez un numéro de téléphone ? <span class="vocab-ipa-word">/vu.z‿a.ve ɛ̃ ny.me.ʁo də te.le.fɔn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez un numéro de téléphone ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tem um número de telefone?</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê an nu-me-rô de te-le-fón</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mon numéro est le... <span class="vocab-ipa-word">/mɔ̃ ny.me.ʁo ɛ lə/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Mon numéro est le...`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O meu número é o...</div>
+                        <div class="vocab-tip">Pronúncia: mon nu-me-rô é le</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Frases Diversas</h4>
+            <div class="vocab-grid">
+                <!-- 36 a 50 -->
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai quatre-vingt-douze ans. <span class="vocab-ipa-word">/ʒe ka.tʁə.vɛ̃.duz‿ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai quatre-vingt-douze ans.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho noventa e dois anos.</div>
+                        <div class="vocab-tip">Pronúncia: jê cá-tre-van-dúz-an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle a un appartement à Paris. <span class="vocab-ipa-word">/ɛl a ɛ̃.n‿a.paʁ.tə.mɑ̃ a pa.ʁi/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle a un appartement à Paris.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela tem um apartamento em Paris.</div>
+                        <div class="vocab-tip">Pronúncia: él á an-na-par-te-man á pa-rí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous avons une belle maison. <span class="vocab-ipa-word">/nu.z‿a.vɔ̃ yn bɛl mɛ.zɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous avons une belle maison.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Temos uma casa bonita.</div>
+                        <div class="vocab-tip">Pronúncia: nu-za-von un béle mê-zon</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai une réservation. <span class="vocab-ipa-word">/ʒe yn ʁe.zɛʁ.va.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai une réservation.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu tenho uma reserva.</div>
+                        <div class="vocab-tip">Pronúncia: jê un rê-zer-va-ci-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il a les yeux bleus. <span class="vocab-ipa-word">/il a le.z‿jø blø/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il a les yeux bleus.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele tem os olhos azuis.</div>
+                        <div class="vocab-tip">Pronúncia: il á lê-zi-e blé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez l'heure ? <span class="vocab-ipa-word">/vu.z‿a.ve lœʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez l'heure ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tem horas?</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê lér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'ai soif. <span class="vocab-ipa-word">/ʒe swaf/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'ai soif.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tenho sede.</div>
+                        <div class="vocab-tip">Pronúncia: jê suáf</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu as faim ? <span class="vocab-ipa-word">/ty a fɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu as faim ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tens fome?</div>
+                        <div class="vocab-tip">Pronúncia: tu á fan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">On a de la chance. <span class="vocab-ipa-word">/ɔ̃.n‿a də la ʃɑ̃s/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`On a de la chance.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A gente tem sorte.</div>
+                        <div class="vocab-tip">Pronúncia: on-ná de la xânsse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ils ont une voiture allemande. <span class="vocab-ipa-word">/il.z‿ɔ̃.t‿yn vwa.tyʁ al.mɑ̃d/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ils ont une voiture allemande.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eles têm um carro alemão.</div>
+                        <div class="vocab-tip">Pronúncia: il-zon-tun vuá-tur al-mând</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ma mère est brésilienne. <span class="vocab-ipa-word">/ma mɛʁ ɛ bʁe.zi.ljɛn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ma mère est brésilienne.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A minha mãe é brasileira.</div>
+                        <div class="vocab-tip">Pronúncia: ma mér é brê-zi-li-éne</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Quel est ton numéro ? <span class="vocab-ipa-word">/kɛl ɛ tɔ̃ ny.me.ʁo/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Quel est ton numéro ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Qual é o teu número?</div>
+                        <div class="vocab-tip">Pronúncia: quél é ton nu-me-rô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous avons un examen. <span class="vocab-ipa-word">/nu.z‿a.vɔ̃.z‿ɛ̃.n‿ɛɡ.za.mɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous avons un examen.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós temos um exame.</div>
+                        <div class="vocab-tip">Pronúncia: nu-za-von-zan-nég-za-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous avez raison. <span class="vocab-ipa-word">/vu.z‿a.ve ʁɛ.zɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous avez raison.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tem razão.</div>
+                        <div class="vocab-tip">Pronúncia: vu-za-vê rê-zon</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu as tort. <span class="vocab-ipa-word">/ty a tɔʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu as tort.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Não tens razão. / Estás errado.</div>
+                        <div class="vocab-tip">Pronúncia: tu á tór</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 4: Texto e Quiz -->
+        <section>
+            <h3 class="section-header"><span>✍️</span>Texto e Quiz</h3>
+            <div class="text-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-gray-200 pb-2">À la Réception de l'Hôtel (Na Receção do Hotel)</h4>
+                <p class="text-gray-700">
+                    <strong>Réceptionniste:</strong> Bonjour Monsieur. Vous avez une réservation ? <br>
+                    <strong>Marco:</strong> Oui, bonjour. J'ai une réservation au nom de Marco Silva. <br>
+                    <strong>Réceptionniste:</strong> Un instant, s'il vous plaît... Oui, Monsieur Silva. Vous êtes portugais ? <br>
+                    <strong>Marco:</strong> Oui, c'est ça. Je suis de Lisbonne. <br>
+                    <strong>Réceptionniste:</strong> Parfait. Quel âge avez-vous, s'il vous plaît ? <br>
+                    <strong>Marco:</strong> J'ai vingt-huit ans. <br>
+                    <strong>Réceptionniste:</strong> D'accord. Et votre adresse ? <br>
+                    <strong>Marco:</strong> J'habite au 45, avenue des Découvertes, à Lisbonne. <br>
+                    <strong>Réceptionniste:</strong> Très bien. Voici votre clé. La chambre est la numéro soixante-douze. Bon séjour ! <br>
+                    <strong>Marco:</strong> Merci beaucoup. J'ai une question : vous avez un plan de la ville ? <br>
+                    <strong>Réceptionniste:</strong> Bien sûr, voici. <br>
+                    <strong>Marco:</strong> Merci, bonne journée ! <br>
+                </p>
+            </div>
+            
+            <div class="quiz-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-blue-200 pb-2">Quiz de Compreensão</h4>
+                <ol>
+                    <li>Que idade tem o Marco?
+                        <ul><li>A) Vinte e cinco anos</li><li>B) Trinta e oito anos</li><li>C) Vinte e oito anos</li></ul>
+                    </li>
+                    <li class="mt-4">Qual é a nacionalidade do Marco?
+                        <ul><li>A) Francês</li><li>B) Português</li><li>C) Espanhol</li></ul>
+                    </li>
+                    <li class="mt-4">Qual é o número do quarto do hotel?
+                        <ul><li>A) 62 (soixante-deux)</li><li>B) 72 (soixante-douze)</li><li>C) 82 (quatre-vingt-deux)</li></ul>
+                    </li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito do Quiz</summary>
+                    <div class="answer">1-C, 2-B, 3-B</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Secção 5: Vocabulário da Aula (Convertido para Cards Mobile) -->
+        <section>
+            <h3 class="section-header"><span>📚</span>Vocabulário da Aula</h3>
+            
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Âge <span class="vocab-ipa-word">/ɑʒ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Âge`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Idade</div>
+                        <div class="vocab-tip">Pronúncia: áj</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">An <span class="vocab-ipa-word">/ɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`An`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ano</div>
+                        <div class="vocab-tip">Pronúncia: an</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nationalité <span class="vocab-ipa-word">/na.sjɔ.na.li.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nationalité`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nacionalidade</div>
+                        <div class="vocab-tip">Pronúncia: na-cio-na-li-tê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Adresse <span class="vocab-ipa-word">/a.dʁɛs/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Adresse`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Morada</div>
+                        <div class="vocab-tip">Pronúncia: a-drésse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Numéro <span class="vocab-ipa-word">/ny.me.ʁo/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Numéro`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Número</div>
+                        <div class="vocab-tip">Pronúncia: nu-me-rô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Rue <span class="vocab-ipa-word">/ʁy/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Rue`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Rua</div>
+                        <div class="vocab-tip">Pronúncia: ru</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Enfant <span class="vocab-ipa-word">/ɑ̃.fɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Enfant`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Filho/Criança</div>
+                        <div class="vocab-tip">Pronúncia: an-fan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Frère <span class="vocab-ipa-word">/fʁɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Frère`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Irmão</div>
+                        <div class="vocab-tip">Pronúncia: frér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Sœur <span class="vocab-ipa-word">/sœʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Sœur`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Irmã</div>
+                        <div class="vocab-tip">Pronúncia: sér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mère <span class="vocab-ipa-word">/mɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Mère`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Mãe</div>
+                        <div class="vocab-tip">Pronúncia: mér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Père <span class="vocab-ipa-word">/pɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Père`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Pai</div>
+                        <div class="vocab-tip">Pronúncia: pér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Pays <span class="vocab-ipa-word">/pe.i/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Pays`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">País</div>
+                        <div class="vocab-tip">Pronúncia: pe-í</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Maison <span class="vocab-ipa-word">/mɛ.zɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Maison`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Casa</div>
+                        <div class="vocab-tip">Pronúncia: mê-zon</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Appartement <span class="vocab-ipa-word">/a.paʁ.tə.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Appartement`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Apartamento</div>
+                        <div class="vocab-tip">Pronúncia: a-par-te-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Travail <span class="vocab-ipa-word">/tʁa.vaj/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Travail`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Trabalho</div>
+                        <div class="vocab-tip">Pronúncia: trá-vái</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Clé <span class="vocab-ipa-word">/kle/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Clé`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Chave</div>
+                        <div class="vocab-tip">Pronúncia: clê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Question <span class="vocab-ipa-word">/kɛs.tjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Question`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Pergunta</div>
+                        <div class="vocab-tip">Pronúncia: kés-ti-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Plan <span class="vocab-ipa-word">/plɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Plan`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Mapa</div>
+                        <div class="vocab-tip">Pronúncia: plan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Séjour <span class="vocab-ipa-word">/se.ʒuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Séjour`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Estadia</div>
+                        <div class="vocab-tip">Pronúncia: sê-jur</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Réservation <span class="vocab-ipa-word">/ʁe.zɛʁ.va.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Réservation`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Reserva</div>
+                        <div class="vocab-tip">Pronúncia: rê-zér-va-ci-on</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 6: Exercícios Práticos -->
+        <section>
+            <h3 class="section-header"><span>✏️</span>Exercícios Práticos</h3>
+            <div class="exercises-container">
+                <ol>
+                    <li>Complete com a forma correta do verbo <strong>avoir</strong>: "Tu <span class="fill-in-blank"></span> un stylo ?"</li>
+                    <li>Escreva por extenso: 81 ans.</li>
+                    <li>Passe para o feminino: "Mon voisin est anglais." → "Ma voisine est <span class="fill-in-blank"></span>."</li>
+                    <li>Traduza para francês: "Nós temos cinquenta anos."</li>
+                    <li>Responda à pergunta: "Vous avez des frères ?" (resposta negativa).</li>
+                    <li>Complete com <strong>avoir</strong>: "Ils <span class="fill-in-blank"></span> une grande maison."</li>
+                    <li>Escreva por extenso: J'ai 75 ans.</li>
+                    <li>Passe para o masculino: "Son amie est italienne." → "Son ami est <span class="fill-in-blank"></span>."</li>
+                    <li>Passe para a forma interrogativa (com "Est-ce que"): "Vous avez une voiture."</li>
+                    <li>Traduza para francês: "Que idade tem a sua irmã?"</li>
+                    <li>Complete com <strong>avoir</strong>: "Nous <span class="fill-in-blank"></span> faim."</li>
+                    <li>Passe para a forma negativa: "J'ai un chat."</li>
+                    <li>Escreva por extenso o resultado: 40 + 30 = <span class="fill-in-blank"></span>.</li>
+                    <li>Complete com a nacionalidade correta: "Je suis de Berlin, je suis <span class="fill-in-blank"></span>." (masculino)</li>
+                    <li>Traduza para francês: "Eles não têm o meu número de telefone."</li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito dos Exercícios</summary>
+                    <div class="answer">
+                        1. as | 2. quatre-vingt-un ans | 3. anglaise | 4. Nous avons cinquante ans. | 5. Non, je n'ai pas de frères. | 6. ont | 7. J'ai soixante-quinze ans. | 8. italien | 9. Est-ce que vous avez une voiture ? | 10. Quel âge a votre sœur ? | 11. avons | 12. Je n'ai pas de chat. | 13. soixante-dix | 14. allemand | 15. Ils n'ont pas mon numéro de téléphone.
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <!-- Secção 7: Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Conclusão e Como Continuar a Aprender</h3>
+            <div class="grammar-box">
+                <p><strong>Excelente trabalho!</strong> Já domina como partilhar as suas informações pessoais básicas em francês. Sabe perguntar e responder sobre idade, nacionalidade e morada, utilizando o verbo <em>avoir</em> e os números.</p>
+                
+                <h4 class="mt-4 mb-2 text-xl font-bold">Dicas para praticar:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>Prática Numérica:</strong> Olhe para os números à sua volta (preços, matrículas de carros, horas) e tente dizê-los em francês.</li>
+                    <li><strong>Cartões de Memória:</strong> Crie cartões com nacionalidades (masculino de um lado, feminino do outro) para memorizar as formas.</li>
+                    <li><strong>Role-play:</strong> Imagine que está a preencher um formulário de hotel ou a conhecer alguém novo e pratique as perguntas e respostas em voz alta.</li>
+                </ul>
+                <p class="mt-4 text-center">Na próxima aula, vamos falar sobre a família e os amigos, aprendendo a descrever as pessoas que nos são próximas. <strong class="fr-blue-text">À la prochaine !</strong> (Até à próxima!)</p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula 2</p>
+            <div class="footer-line">
+                <div style="width: 33.33%; background-color: var(--france-blue);"></div>
+                <div style="width: 33.33%; background-color: white;"></div>
+                <div style="width: 33.33%; background-color: var(--france-red);"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a tecnologia de áudio não é suportada no seu navegador. Tente utilizar o Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
